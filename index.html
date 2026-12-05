@@ -12,7 +12,16 @@
     <main class="todo-card">
       <header class="card-header">
         <p class="eyebrow">把每件事，一步一步完成</p>
-        <h1>待辦清單</h1>
+        <div class="title-row">
+          <h1>待辦清單</h1>
+          <button
+            class="theme-button"
+            id="theme-toggle"
+            type="button"
+            aria-label="切換為深色模式"
+            aria-pressed="false"
+          >🌙 深色模式</button>
+        </div>
         <p class="subtitle">記下要做的事，完成後勾選就好。</p>
       </header>
 
@@ -29,6 +38,12 @@
         >
         <button class="add-button" type="submit">新增</button>
       </form>
+
+      <div class="filter-bar" role="group" aria-label="篩選待辦事項">
+        <button class="filter-button" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter-button" type="button" data-filter="active" aria-pressed="false">未完成</button>
+        <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">已完成</button>
+      </div>
 
       <ul class="todo-list" id="todo-list" aria-label="待辦事項"></ul>
       <p class="empty-message" id="empty-message">還沒有任何待辦事項,新增一個吧!</p>
