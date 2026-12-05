@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6fb">
+    <title>待辦清單</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="todo-card">
+      <header class="card-header">
+        <p class="eyebrow">把每件事，一步一步完成</p>
+        <h1>待辦清單</h1>
+        <p class="subtitle">記下要做的事，完成後勾選就好。</p>
+      </header>
+
+      <form class="todo-form" id="todo-form">
+        <label class="visually-hidden" for="todo-input">新增待辦事項</label>
+        <input
+          id="todo-input"
+          name="todo"
+          type="text"
+          placeholder="接下來要做什麼？"
+          autocomplete="off"
+          maxlength="200"
+          required
+        >
+        <button class="add-button" type="submit">新增</button>
+      </form>
+
+      <ul class="todo-list" id="todo-list" aria-label="待辦事項"></ul>
+      <p class="empty-message" id="empty-message">還沒有任何待辦事項,新增一個吧!</p>
+
+      <footer class="card-footer">
+        <p id="remaining-count" aria-live="polite">未完成:0 項</p>
+        <p class="storage-note">清單會自動儲存在這個瀏覽器</p>
+      </footer>
+      <p class="storage-error" id="storage-error" role="status" hidden>
+        儲存失敗，請確認瀏覽器儲存空間設定。
+      </p>
+    </main>
+  </body>
+</html>
