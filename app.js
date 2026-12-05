@@ -1,4 +1,5 @@
 const STORAGE_KEY = "todo-list-items";
+const FILTER_STORAGE_KEY = "todo-list-filter";
 
 const form = document.querySelector("#todo-form");
 const input = document.querySelector("#todo-input");
@@ -12,9 +13,21 @@ const colorSchemePreference = window.matchMedia("(prefers-color-scheme: dark)");
 const THEME_STORAGE_KEY = "todo-list-theme";
 
 let todos = loadTodos();
-let activeFilter = "all";
+let activeFilter = loadFilterPreference();
 let savedTheme = loadThemePreference();
 let activeTheme = savedTheme ?? (colorSchemePreference.matches ? "dark" : "light");
+
+function loadFilterPreference() {
+  try {
+    const preference = localStorage.getItem(FILTER_STORAGE_KEY);
+    return preference === "all" || preference === "active" || preference === "completed"
+      ? preference
+      : "all";
+  } catch (error) {
+    console.error("無法讀取篩選設定：", error);
+    return "all";
+  }
+}
 
 function loadThemePreference() {
   try {
@@ -139,6 +152,12 @@ function renderTodos() {
   }
 }
 
+function updateFilterButtons() {
+  for (const button of filterButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === activeFilter));
+  }
+}
+
 themeToggle.addEventListener("click", () => {
   activeTheme = activeTheme === "dark" ? "light" : "dark";
   savedTheme = activeTheme;
@@ -163,12 +182,14 @@ colorSchemePreference.addEventListener("change", (event) => {
 for (const button of filterButtons) {
   button.addEventListener("click", () => {
     activeFilter = button.dataset.filter;
+    updateFilterButtons();
 
-    for (const filterButton of filterButtons) {
-      filterButton.setAttribute(
-        "aria-pressed",
-        String(filterButton === button),
-      );
+    try {
+      localStorage.setItem(FILTER_STORAGE_KEY, activeFilter);
+      storageError.hidden = true;
+    } catch (error) {
+      console.error("無法儲存篩選設定：", error);
+      storageError.hidden = false;
     }
 
     renderTodos();
@@ -198,4 +219,5 @@ form.addEventListener("submit", (event) => {
 });
 
 applyTheme(activeTheme);
+updateFilterButtons();
 renderTodos();
